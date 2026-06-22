@@ -1,0 +1,325 @@
+:root {
+    --bg-dark: #0f172a;
+    --panel-bg: rgba(30, 41, 59, 0.7);
+    --text-main: #f8fafc;
+    --red-light: #ef4444;
+    --yellow-light: #eab308;
+    --green-light: #22c55e;
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    margin: 0;
+    padding: 1.5rem;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1400px;
+}
+
+.vision-panel {
+    flex: 2;
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.simulator-panel {
+    flex: 1;
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.cameras-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.camera-module {
+    background: rgba(15, 23, 42, 0.6);
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.camera-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.camera-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #e2e8f0;
+}
+
+.media-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+select {
+    background: #1e293b;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 0.3rem 0.5rem;
+    outline: none;
+}
+
+.upload-btn {
+    background: #475569;
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.upload-btn:hover { background: #334155; }
+
+.camera-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 21/9; /* Widescreen aspect for dual stack */
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border: 2px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.camera-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-wrapper canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.empty-state {
+    position: absolute;
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stat-box {
+    padding: 0.8rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-box.blue { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd; }
+.stat-box.purple { background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #d8b4fe; }
+
+.stat-box .label { font-size: 0.9rem; font-weight: 600;}
+.stat-box .value { font-size: 1.8rem; font-weight: 800; color: white;}
+
+.traffic-light-container {
+    display: flex;
+    justify-content: center;
+    margin: 1rem 0;
+}
+
+.traffic-light {
+    background: #1e293b;
+    padding: 1.5rem;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.8);
+    border: 4px solid #334155;
+}
+
+.light {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #0f172a;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+.light.red.active { background: var(--red-light); box-shadow: 0 0 40px var(--red-light), inset 0 0 10px rgba(255,255,255,0.5); }
+.light.yellow.active { background: var(--yellow-light); box-shadow: 0 0 40px var(--yellow-light), inset 0 0 10px rgba(255,255,255,0.5); }
+.light.green.active { background: var(--green-light); box-shadow: 0 0 40px var(--green-light), inset 0 0 10px rgba(255,255,255,0.5); }
+
+.gc-status {
+    margin-top: auto;
+    background: rgba(0,0,0,0.3);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.logs {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #a7f3d0;
+    margin-top: 1rem;
+    height: 100px;
+    overflow-y: auto;
+}
+
+.manual-controls {
+    margin-top: 1rem;
+    text-align: center;
+    background: rgba(0,0,0,0.2);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin: 0.2rem;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+/* Novos Estilos (Pedestres e Display) */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+.traffic-light-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1rem 0;
+}
+
+.traffic-light.peds-light {
+    padding: 1rem;
+    gap: 1rem;
+    border-radius: 20px;
+}
+
+.traffic-light.peds-light .light {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    opacity: 0.2;
+}
+
+.traffic-light.peds-light .light.active {
+    opacity: 1;
+}
+
+.ped-light-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.digital-display {
+    background: #000;
+    border: 3px solid #334155;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-family: 'Orbitron', sans-serif;
+    color: #ef4444;
+    font-size: 2.5rem;
+    box-shadow: inset 0 0 10px rgba(255,0,0,0.2);
+    min-width: 60px;
+    text-align: center;
+}
+
+.digital-display.go {
+    color: #22c55e;
+    box-shadow: inset 0 0 10px rgba(0,255,0,0.2);
+}
+
+.crosswalk-area {
+    width: 100%;
+    height: 60px;
+    background: #334155;
+    position: relative;
+    border-radius: 8px;
+    margin-top: 1rem;
+    overflow: hidden;
+}
+
+.road {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.stripe {
+    width: 20%;
+    height: 80%;
+    background: rgba(255,255,255,0.7);
+    border-radius: 2px;
+}
+
+.pedestrian-anim {
+    position: absolute;
+    font-size: 2rem;
+    bottom: 10px;
+    left: -50px;
+    transition: left 0.5s linear;
+}
+
+.pedestrian-anim.walk {
+    animation: crossStreet 4s linear forwards;
+}
+
+@keyframes crossStreet {
+    0% { left: -50px; }
+    100% { left: 100%; }
+}

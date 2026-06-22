@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semáforo Inteligente (STR)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Esquerda: Visão do Computador (2 Câmeras) -->
+        <div class="vision-panel">
+            <h2>🎥 Sensores Visuais (IA Borda)</h2>
+            
+            <div class="cameras-container">
+                <!-- Câmera 1: Foco em Carros -->
+                <div class="camera-module">
+                    <div class="camera-header">
+                        <h3>🚗 Via de Veículos</h3>
+                        <div class="media-controls">
+                            <select id="source-cars" onchange="changeSource('cars')">
+                                <option value="upload">Vídeo (.mp4)</option>
+                                <option value="webcam">Webcam</option>
+                            </select>
+                            <input type="file" id="upload-cars" accept="video/mp4,video/webm" style="display:none;" onchange="loadVideoFile('cars', event)">
+                            <button class="upload-btn" onclick="document.getElementById('upload-cars').click()">Carregar Vídeo</button>
+                        </div>
+                    </div>
+                    <div class="camera-wrapper">
+                        <video id="webcam-cars" autoplay playsinline loop muted></video>
+                        <canvas id="canvas-cars"></canvas>
+                        <div class="empty-state" id="empty-cars">Escolha ou envie um vídeo</div>
+                    </div>
+                    <div class="stat-box blue">
+                        <span class="label">Carros Detectados</span>
+                        <span id="cars-count-display" class="value">0</span>
+                    </div>
+                </div>
+
+                <!-- Câmera 2: Foco em Pedestres -->
+                <div class="camera-module">
+                    <div class="camera-header">
+                        <h3>🚶 Faixa de Pedestres</h3>
+                        <div class="media-controls">
+                            <select id="source-peds" onchange="changeSource('peds')">
+                                <option value="upload">Vídeo (.mp4)</option>
+                                <option value="webcam">Webcam</option>
+                            </select>
+                            <input type="file" id="upload-peds" accept="video/mp4,video/webm" style="display:none;" onchange="loadVideoFile('peds', event)">
+                            <button class="upload-btn" onclick="document.getElementById('upload-peds').click()">Carregar Vídeo</button>
+                        </div>
+                    </div>
+                    <div class="camera-wrapper">
+                        <video id="webcam-peds" autoplay playsinline loop muted></video>
+                        <canvas id="canvas-peds"></canvas>
+                        <div class="empty-state" id="empty-peds">Escolha ou envie um vídeo</div>
+                    </div>
+                    <div class="stat-box purple">
+                        <span class="label">Pessoas Detectadas</span>
+                        <span id="peds-count-display" class="value">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direita: Simulador Físico (ESP32) -->
+        <div class="simulator-panel">
+            <h2>🚦 Atuadores Físicos</h2>
+            
+            <div class="traffic-light-container">
+                <!-- Semáforo de Carros -->
+                <div class="traffic-light cars-light">
+                    <div class="light red" id="light-red"></div>
+                    <div class="light yellow" id="light-yellow"></div>
+                    <div class="light green" id="light-green"></div>
+                </div>
+
+                <!-- Semáforo de Pedestres & Display 7 Segmentos -->
+                <div class="ped-light-container">
+                    <div class="digital-display">
+                        <span id="countdown">10</span>
+                    </div>
+                    <div class="traffic-light peds-light">
+                        <div class="light red" id="ped-red">🚶‍♂️</div>
+                        <div class="light green" id="ped-green">🏃‍♂️</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animação de Travessia (Crosswalk) -->
+            <div class="crosswalk-area">
+                <div class="road">
+                    <div class="stripe"></div><div class="stripe"></div><div class="stripe"></div>
+                    <div class="pedestrian-anim" id="ped-anim">🚶‍♂️</div>
+                </div>
+            </div>
+            
+            <div class="gc-status">
+                <h3>Monitoramento STR (Backend Go)</h3>
+                <p>Status Garbage Collector: <span style="color:#fbbf24">Desativado (Controle Manual)</span></p>
+                <div id="log-container" class="logs">
+                    > Aguardando conexão...
+                </div>
+            </div>
+            
+            <div class="manual-controls">
+                <h3>Controles Manuais (Fallback)</h3>
+                <button onclick="addCar()">+1 Carro</button>
+                <button onclick="addPed()">+1 Pedestre</button>
+                <button onclick="reset()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IA no Frontend (TensorFlow.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    <script src="app.js"></script>
+</body>
+</html>
